@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fundamentos del Diseño Digital - Guía Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+    
+</head>
+<body class="bg-stone-50 text-slate-800">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex flex-col">
+                    <div class="font-bold text-xl text-indigo-700 tracking-tight leading-none">Diseño Digital <span class="text-stone-400 font-light text-sm">PREFECO</span></div>
+                    <div class="text-[10px] text-stone-500 font-medium">Docente: Ing. José Julián Vargaz Hernández</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="scrollToSection('hero')" class="text-sm font-medium hover:text-indigo-600 transition-colors">Inicio</button>
+                    <button onclick="scrollToSection('concept-lab')" class="text-sm font-medium hover:text-indigo-600 transition-colors">Conceptos</button>
+                    <button onclick="scrollToSection('formats')" class="text-sm font-medium hover:text-indigo-600 transition-colors">Formatos</button>
+                    <button onclick="scrollToSection('colors')" class="text-sm font-medium hover:text-indigo-600 transition-colors">Color</button>
+                    <button onclick="scrollToSection('assistant')" class="text-sm font-medium hover:text-indigo-600 transition-colors">Asistente</button>
+                </div>
+                <div class="md:hidden text-2xl cursor-pointer">≡</div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-20 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+        <div class="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-widest text-indigo-700 uppercase bg-indigo-50 rounded-full">
+            
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-4">
+            Dominando el <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-rose-500">Mundo Visual</span>
+        </h1>
+        <div class="mb-8">
+            <p class="text-slate-500 font-medium">Materia: Diseño Digital</p>
+            <p class="text-indigo-600 font-semibold">Docente: Ing. José Julián Vargaz Hernández</p>
+        </div>
+        <p class="text-lg sm:text-xl text-slate-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+            Explora los pilares fundamentales del diseño digital en esta plataforma interactiva: 
+            desde la construcción de imágenes (Vectores vs Píxeles) hasta la gestión profesional del color.
+        </p>
+        <div class="flex justify-center gap-4">
+            <button onclick="scrollToSection('concept-lab')" class="px-8 py-3 bg-indigo-600 text-white rounded-full font-semibold shadow-lg hover:bg-indigo-700 transition-all transform hover:-translate-y-1">
+                Iniciar Aprendizaje
+            </button>
+        </div>
+    </section>
+
+    <!-- Section 1: Concept Lab (Bitmap vs Vector) -->
+    <section id="concept-lab" class="py-16 bg-white border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 text-center md:text-left">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">1. La Gran División: Mapa de Bits vs. Vectoriales</h2>
+                <p class="text-slate-600 max-w-4xl">
+                    Utiliza el <strong>Simulador de Zoom</strong> a continuación para ver la diferencia técnica fundamental.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div class="space-y-8">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                        <h3 class="text-xl font-bold text-blue-800 mb-2">👾 Mapa de Bits (Ráster)</h3>
+                        <p class="text-sm text-slate-700 mb-3">Rejilla de <strong>píxeles</strong>. Cada punto tiene información de color.</p>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li>● <strong>Resolución dependiente:</strong> Se "pixelan" al ampliar.</li>
+                            <li>● <strong>Ejemplo:</strong> Fotografías (JPG, PNG).</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-orange-50 p-6 rounded-xl border border-orange-100">
+                        <h3 class="text-xl font-bold text-orange-800 mb-2">📐 Gráficos Vectoriales</h3>
+                        <p class="text-sm text-slate-700 mb-3">Basados en <strong>fórmulas matemáticas</strong>.</p>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li>● <strong>Escalabilidad infinita:</strong> Siempre nítidos.</li>
+                            <li>● <strong>Uso:</strong> Logotipos, tipografía.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 rounded-2xl p-6 shadow-2xl text-white">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-lg">🔬 Simulador de Lupa</h3>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">Haz Zoom</span>
+                    </div>
+                    
+                    <div class="relative w-full aspect-video bg-white rounded overflow-hidden mb-4 cursor-crosshair border-2 border-slate-700">
+                        <canvas id="comparisonCanvas" class="w-full h-full"></canvas>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm font-mono">1x</span>
+                        <input type="range" min="1" max="20" value="1" step="0.5" id="zoomSlider" class="w-full h-2 bg-slate-600 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        <span class="text-sm font-mono">20x</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-center" id="zoomValueText">Zoom Actual: 1x</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Formats -->
+    <section id="formats" class="py-16 bg-stone-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-10">2. El Gabinete de Formatos</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-stone-200">
+                    <h3 class="font-bold text-slate-800 mb-4 text-center">Comparador Técnico</h3>
+                    <div class="chart-container">
+                        <canvas id="formatRadarChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex flex-wrap justify-center gap-2">
+                        <button onclick="updateChart('JPEG')" class="px-3 py-1 text-xs rounded-full border border-slate-300 hover:bg-slate-100">JPEG</button>
+                        <button onclick="updateChart('PNG')" class="px-3 py-1 text-xs rounded-full border border-slate-300 hover:bg-slate-100">PNG</button>
+                        <button onclick="updateChart('SVG')" class="px-3 py-1 text-xs rounded-full border border-slate-300 hover:bg-slate-100">SVG</button>
+                        <button onclick="updateChart('GIF')" class="px-3 py-1 text-xs rounded-full border border-slate-300 hover:bg-slate-100">GIF</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-indigo-700 border-b pb-2">Ráster</h4>
+                        <div class="p-4 bg-white rounded-lg border border-stone-200">
+                            <span class="font-bold">JPEG</span>: Estándar para fotos. Ligero.
+                        </div>
+                        <div class="p-4 bg-white rounded-lg border border-stone-200">
+                            <span class="font-bold">PNG</span>: Ideal para web. Transparencia.
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-rose-600 border-b pb-2">Vectores</h4>
+                        <div class="p-4 bg-white rounded-lg border border-stone-200">
+                            <span class="font-bold">SVG</span>: Escalable y apto para web.
+                        </div>
+                        <div class="p-4 bg-white rounded-lg border border-stone-200">
+                            <span class="font-bold">PDF</span>: Formato universal para impresión.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Colors -->
+    <section id="colors" class="py-16 bg-white border-y border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-slate-900 mb-12 text-center">3. Teoría del Color</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="bg-stone-900 rounded-2xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-2">RGB (Pantallas)</h3>
+                    <p class="text-stone-400 text-sm mb-6">Modelo aditivo basado en luz.</p>
+                    <div id="rgbPreview" class="w-full h-24 rounded-lg mb-6 flex items-center justify-center font-mono border border-stone-700" style="background-color: rgb(100, 100, 200);">rgb(100, 100, 200)</div>
+                    <div class="space-y-4">
+                        <input type="range" min="0" max="255" value="100" id="rInput" class="w-full accent-red-500">
+                        <input type="range" min="0" max="255" value="100" id="gInput" class="w-full accent-green-500">
+                        <input type="range" min="0" max="255" value="200" id="bInput" class="w-full accent-blue-500">
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 border border-stone-200 shadow-sm">
+                    <h3 class="text-2xl font-bold mb-2">CMYK (Impresión)</h3>
+                    <p class="text-slate-500 text-sm mb-6">Modelo sustractivo basado en tinta.</p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 rounded bg-cyan-100 text-cyan-800 font-bold text-center">Cian</div>
+                        <div class="p-3 rounded bg-pink-100 text-pink-800 font-bold text-center">Magenta</div>
+                        <div class="p-3 rounded bg-yellow-100 text-yellow-800 font-bold text-center">Amarillo</div>
+                        <div class="p-3 rounded bg-slate-900 text-white font-bold text-center">Negro</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Assistant -->
+    <section id="assistant" class="py-16 bg-slate-800 text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8">Asistente de Diseño Digital</h2>
+            <div class="bg-white text-slate-900 rounded-xl p-8 shadow-2xl">
+                <select id="needSelector" onchange="updateRecommendation()" class="w-full p-4 text-lg border-2 border-slate-200 rounded-lg mb-8">
+                    <option value="" disabled selected>¿Qué estás creando?</option>
+                    <option value="insta">Foto para Instagram</option>
+                    <option value="logoWeb">Logotipo Web</option>
+                    <option value="businessCard">Tarjeta de Visita</option>
+                </select>
+
+                <div id="recommendationResult" class="hidden">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="p-4 bg-indigo-50 rounded"><span class="block text-xs uppercase text-indigo-400">Tipo</span><span id="resType" class="font-bold">-</span></div>
+                        <div class="p-4 bg-indigo-50 rounded"><span class="block text-xs uppercase text-indigo-400">Formato</span><span id="resFormat" class="font-bold">-</span></div>
+                        <div class="p-4 bg-indigo-50 rounded"><span class="block text-xs uppercase text-indigo-400">Color</span><span id="resColor" class="font-bold">-</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-100 py-12 border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div>
+                <h4 class="font-bold text-indigo-700 mb-2 text-lg">PREFECO</h4>
+                <p class="text-slate-500 text-sm">"Hoy Un Halcón Mañana Lideres"</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <p class="text-slate-600 font-bold mb-1">Docente:</p>
+                <p class="text-indigo-600 font-medium">Ing. José Julián Vargaz Hernández</p>
+            </div>
+            <div class="md:text-right">
+                <p class="text-slate-400 text-xs">Materia: Diseño Digital</p>
+                <p class="text-slate-400 text-xs">Guía Interactiva V2.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Canvas Zoom Simulator ---
+        const canvas = document.getElementById('comparisonCanvas');
+        const ctx = canvas.getContext('2d');
+        const slider = document.getElementById('zoomSlider');
+        canvas.width = 600;
+        canvas.height = 300;
+        
+        function drawScene(zoom) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const cx_left = canvas.width * 0.25;
+            const cx_right = canvas.width * 0.75;
+            const cy = canvas.height / 2;
+            const baseRadius = 50;
+
+            // Vector
+            ctx.beginPath();
+            ctx.arc(cx_right, cy, baseRadius * zoom, 0, Math.PI * 2);
+            ctx.fillStyle = '#f97316';
+            ctx.fill();
+            ctx.closePath();
+
+            // Bitmap
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = 100; tempCanvas.height = 100;
+            const tCtx = tempCanvas.getContext('2d');
+            tCtx.beginPath(); tCtx.arc(50, 50, 25, 0, Math.PI * 2);
+            tCtx.fillStyle = '#3b82f6'; tCtx.fill();
+
+            ctx.imageSmoothingEnabled = false;
+            const destSize = 100 * zoom;
+            ctx.drawImage(tempCanvas, cx_left - destSize/2, cy - destSize/2, destSize, destSize);
+        }
+        slider.addEventListener('input', (e) => {
+            document.getElementById('zoomValueText').innerText = `Zoom Actual: ${e.target.value}x`;
+            drawScene(e.target.value);
+        });
+        drawScene(1);
+
+        // --- Chart ---
+        const ctxChart = document.getElementById('formatRadarChart').getContext('2d');
+        let currentChart = new Chart(ctxChart, {
+            type: 'radar',
+            data: {
+                labels: ['Peso', 'Transparencia', 'Escalado', 'Detalle'],
+                datasets: [{ label: 'JPEG', data: [9, 1, 3, 9], borderColor: 'rgb(99, 102, 241)', backgroundColor: 'rgba(99, 102, 241, 0.2)' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        function updateChart(f) {
+            const data = { 'JPEG': [9, 1, 2, 9], 'PNG': [7, 10, 3, 9], 'SVG': [10, 10, 10, 2], 'GIF': [6, 4, 1, 3] };
+            currentChart.data.datasets[0].label = f;
+            currentChart.data.datasets[0].data = data[f];
+            currentChart.update();
+        }
+
+        // --- RGB ---
+        const rgbElements = ['rInput', 'gInput', 'bInput'];
+        function updateColor() {
+            const r = document.getElementById('rInput').value;
+            const g = document.getElementById('gInput').value;
+            const b = document.getElementById('bInput').value;
+            const preview = document.getElementById('rgbPreview');
+            preview.style.backgroundColor = `rgb(${r},${g},${b})`;
+            preview.innerText = `rgb(${r},${g},${b})`;
+            preview.style.color = (r*0.299 + g*0.587 + b*0.114 > 186) ? '#000' : '#fff';
+        }
+        rgbElements.forEach(id => document.getElementById(id).addEventListener('input', updateColor));
+
+        // --- Assistant ---
+        function updateRecommendation() {
+            const val = document.getElementById('needSelector').value;
+            const recs = {
+                'insta': ['Ráster', 'JPEG', 'RGB'],
+                'logoWeb': ['Vector', 'SVG', 'RGB'],
+                'businessCard': ['Vector/Mixto', 'PDF', 'CMYK']
+            };
+            document.getElementById('resType').innerText = recs[val][0];
+            document.getElementById('resFormat').innerText = recs[val][1];
+            document.getElementById('resColor').innerText = recs[val][2];
+            document.getElementById('recommendationResult').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
